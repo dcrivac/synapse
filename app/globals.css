@@ -1,0 +1,60 @@
+:root {
+  --paper: #FAFAF7; --panel: #FFFFFF; --ink: #16181D; --slate: #5A6070;
+  --faint: #8B8F9C; --line: #E5E5DC; --hi: #FFE55C; --hi-soft: #FFF3B0;
+  --red: #CE4A3E; --green: #2F6B4F;
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--paper); color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; min-height: 100vh;
+}
+.disp { font-family: var(--font-display), system-ui, sans-serif; }
+.mono { font-family: var(--font-mono), ui-monospace, monospace; }
+a { color: inherit; }
+
+.hi-mark { background: linear-gradient(104deg, transparent 2%, var(--hi) 3%, var(--hi) 96%, transparent 98%); padding: 0 .18em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.red-under { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+.btn { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-body); font-weight: 600; font-size: 15px; border-radius: 10px; padding: 12px 22px; cursor: pointer; border: 1.5px solid var(--ink); transition: transform .12s ease, box-shadow .12s ease, background .12s ease; text-decoration: none; }
+.btn-ink { background: var(--ink); color: var(--paper); }
+.btn-ink:hover { transform: translateY(-1px); box-shadow: 3px 3px 0 var(--hi); }
+.btn-ghost { background: transparent; color: var(--ink); }
+.btn-ghost:hover { background: var(--hi-soft); }
+.btn:disabled { opacity: .5; cursor: default; transform: none; box-shadow: none; }
+
+.card { background: var(--panel); border: 1.5px solid var(--line); border-radius: 14px; }
+.card-hover { transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+.card-hover:hover { transform: translateY(-2px); border-color: var(--ink); box-shadow: 4px 4px 0 var(--hi-soft); }
+
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--slate); }
+.inp { width: 100%; font-family: var(--font-body); font-size: 15px; padding: 11px 14px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink); outline: none; transition: border-color .12s; }
+.inp:focus { border-color: var(--ink); }
+textarea.inp { resize: vertical; min-height: 120px; line-height: 1.5; }
+
+.navlink { font-size: 14.5px; font-weight: 500; color: var(--slate); text-decoration: none; padding: 6px 10px; border-radius: 8px; }
+.navlink:hover { color: var(--ink); background: var(--hi-soft); }
+.tag { font-family: var(--font-mono); font-size: 11.5px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 99px; color: var(--slate); background: var(--paper); }
+
+.spin { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--paper); border-top-color: transparent; border-radius: 50%; animation: spn .7s linear infinite; }
+@keyframes spn { to { transform: rotate(360deg); } }
+.fade-in { animation: fdi .35s ease both; }
+@keyframes fdi { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.cmp-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.cmp-table th, .cmp-table td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.cmp-table th { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--slate); font-weight: 500; }
+.cmp-table tr td:first-child { color: var(--slate); font-weight: 500; width: 200px; }
+.win { background: var(--hi-soft); font-weight: 600; }
+
+.faq-q { font-weight: 600; font-size: 16px; cursor: pointer; padding: 16px 0; display: flex; justify-content: space-between; gap: 12px; }
+
+.wrap { max-width: 1100px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+
+@media (max-width: 720px) {
+  .hide-mobile { display: none !important; }
+  .stack-mobile { flex-direction: column !important; }
+  .cmp-wrap { overflow-x: auto; }
+}
+@media (prefers-reduced-motion: reduce) { *, .fade-in { animation: none !important; transition: none !important; } }
