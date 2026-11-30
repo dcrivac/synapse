@@ -7,8 +7,9 @@ export function generateStaticParams() {
   return COMPETITORS.map((c) => ({ slug: c.slug }));
 }
 
-export function generateMetadata({ params }) {
-  const c = COMPETITORS.find((x) => x.slug === params.slug);
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const c = COMPETITORS.find((x) => x.slug === slug);
   if (!c) return {};
   return {
     title: `Synapse vs ${c.name}: features, pricing & which is better in 2026`,
@@ -33,8 +34,9 @@ const VERDICTS = {
   ),
 };
 
-export default function ComparePage({ params }) {
-  const c = COMPETITORS.find((x) => x.slug === params.slug);
+export default async function ComparePage({ params }) {
+  const { slug } = await params;
+  const c = COMPETITORS.find((x) => x.slug === slug);
   if (!c) notFound();
 
   const rows = [
