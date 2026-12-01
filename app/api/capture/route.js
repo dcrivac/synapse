@@ -1,3 +1,5 @@
+import { estimateMicros, guardAI } from "../../../lib/ai-guard";
+
 export async function POST(req) {
   const key = process.env.ANTHROPIC_API_KEY;
   if (!key) return Response.json({ error: "Server missing ANTHROPIC_API_KEY" }, { status: 500 });
@@ -6,6 +8,9 @@ export async function POST(req) {
   try { payload = await req.json(); } catch { return Response.json({ error: "Bad request" }, { status: 400 }); }
   const text = String(payload?.text || "").slice(0, 4000);
   if (!text.trim()) return Response.json({ error: "text is required" }, { status: 400 });
+
+  const refused = await guardAI(req, "CAPTURE_LIMIT", estimateMicros(text.length + 500, 300));
+  if (refused) return refused;
 
   try {
     const res = await fetch("https://api.anthropic.com/v1/messages", {

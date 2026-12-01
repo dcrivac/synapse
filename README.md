@@ -43,8 +43,10 @@ per request. `npm run preview` builds and serves it locally in the Workers runti
 ## Before real launch
 - Replace demo auth; move workbench data from localStorage to a DB (e.g. Supabase/Postgres)
   if you want cross-device sync.
-- Add rate limiting on `/api/*` (e.g. a Cloudflare rate limiting rule) — the synthesize
-  route spends your Anthropic credits.
+- `/api/*` is rate limited in the Worker: 10 captures and 4 syntheses per visitor per
+  minute, plus a hard daily cap on estimated Anthropic spend across everyone
+  (`DAILY_AI_BUDGET_USD` in `wrangler.jsonc`, $1 by default). The cap lives in the
+  `AiBudget` Durable Object in `worker/`.
 - Competitor facts in `lib/data.js` were researched Aug 2026 — re-verify pricing/features
   before publishing, and keep the pages honest; that's what makes them rank.
 
